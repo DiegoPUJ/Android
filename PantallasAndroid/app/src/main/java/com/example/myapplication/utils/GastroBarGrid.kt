@@ -34,8 +34,8 @@ fun GastroBarGrid(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items(gastroBars) { bar ->
-            Image(
-                painter = painterResource(id = bar.imagePlace),
+            RemoteImage(
+                url = bar.imageUrl,
                 contentDescription = bar.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

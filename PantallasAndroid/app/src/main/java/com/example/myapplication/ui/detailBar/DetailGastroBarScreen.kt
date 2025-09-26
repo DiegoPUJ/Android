@@ -26,6 +26,7 @@ import com.example.myapplication.R
 import com.example.myapplication.data.GastroBar
 import com.example.myapplication.utils.StarRating
 import com.example.myapplication.utils.AppButton
+import com.example.myapplication.utils.RemoteImage
 
 @Composable
 fun DetailGastroBarScreen(
@@ -45,7 +46,7 @@ fun DetailGastroBarScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
-            HeaderImage(imageRes = gastroBar.imagePlace)
+            HeaderImage(url = gastroBar.imageUrl)
             PlaceInfoSection(gastroBar = gastroBar)
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -82,14 +83,17 @@ fun DetailGastroBarScreen(
 
 
 @Composable
-fun HeaderImage(imageRes: Int) {
-    Image(
-        painter = painterResource(id = imageRes),
-        contentDescription = "Gastrobar Image",
+fun HeaderImage(
+    url: String?,                      // ✅ ahora recibe URL (puede ser null)
+    modifier: Modifier = Modifier
+) {
+    RemoteImage(
+        url = url,
+        contentDescription = "Imagen principal del gastrobar",
         contentScale = ContentScale.Crop,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .height(250.dp)
+            .height(220.dp)
     )
 }
 
@@ -137,7 +141,7 @@ fun InfoRow(icon: ImageVector, text: String) {
 fun DetailGastroBarScreenPreview() {
     val sampleGastroBar = GastroBar(
         id = 1,
-        imagePlace = R.drawable.gastrobarimg1,
+        imageUrl = "https://picsum.photos/seed/gastro1/1000/700",
         name = "Santa Juana Gastrobar",
         rating = 4.5f,
         reviewCount = 30,

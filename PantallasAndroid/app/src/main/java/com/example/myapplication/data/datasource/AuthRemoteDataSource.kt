@@ -4,28 +4,28 @@ import android.net.Uri
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.UserProfileChangeRequest
-import jakarta.inject.Inject
+import javax.inject.Inject
 import kotlinx.coroutines.tasks.await
 
 class AuthRemoteDataSource @Inject constructor(
     private val auth: FirebaseAuth
-) {
-    val currentUser: FirebaseUser?= auth.currentUser
+) : AuthDataSource {
 
-    suspend fun login(email: String, password: String):Unit {
+    val currentUser: FirebaseUser? = auth.currentUser
+
+    override suspend fun login(email: String, password: String) {
         auth.signInWithEmailAndPassword(email, password).await()
-
     }
 
-    suspend fun register(email: String, password: String):Unit {
+    override suspend fun register(email: String, password: String) {
         auth.createUserWithEmailAndPassword(email, password).await()
     }
 
-    fun logout() {
+    override fun logout() {
         auth.signOut()
     }
 
-    suspend fun  updateProfileImage(photoUrl: String):Unit {
+    override suspend fun updateProfileImage(photoUrl: String) {
         val uri = Uri.parse(photoUrl)
         currentUser?.updateProfile(
             UserProfileChangeRequest.Builder()

@@ -11,4 +11,9 @@
     <string name="informacionpersonal">Información Personal</string>
     <string name="privacidad">Privacidad</string>
     <string name="bloqueados">Bloqueados</string>
+    <string name="err_network">Sin conexión. Intenta de nuevo.</string>
+    <string name="err_invalid_credentials">Correo o contraseña inválidos.</string>
+    <string name="err_user_not_found">Usuario no encontrado.</string>
+    <string name="err_quota_exceeded">Límite de almacenamiento alcanzado.</string>
+    <string name="err_unknown">Ocurrió un error inesperado.</string>
 </resources>

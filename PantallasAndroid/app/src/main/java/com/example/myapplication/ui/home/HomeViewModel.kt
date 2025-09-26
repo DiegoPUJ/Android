@@ -13,7 +13,7 @@ class HomeViewModel : ViewModel() {
     val uiState: StateFlow<HomeState> = _uiState
 
     init {
-        _uiState.update { it.copy(reviews = LocalReviewsProvider.Reviews) }
+        _uiState.update { it.copy(reviews = LocalReviewsProvider.reviews) }
     }
 
     val filteredReviews: List<ReviewInfo>

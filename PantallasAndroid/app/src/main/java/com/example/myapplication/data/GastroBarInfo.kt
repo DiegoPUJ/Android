@@ -10,7 +10,7 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 
 data class GastroBar(
-    @DrawableRes val imagePlace: Int,
+    val imageUrl: String? = null,
     val id: Int,
     val name: String,
     val rating: Float,

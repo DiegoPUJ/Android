@@ -1,6 +1,5 @@
 package com.example.myapplication.utils
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -19,11 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.myapplication.R
 import com.example.myapplication.data.ReviewInfo
 
 @Composable
@@ -46,13 +43,13 @@ fun ReviewCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             ReviewCardHeader(
-                userImage = review.userImage,
+                userImageUrl = review.userImageUrl,
                 userName = review.name,
                 placeName = review.placeName
             )
 
-            Image(
-                painter = painterResource(id = review.placeImage),
+            RemoteImage(
+                url = review.placeImageUrl,
                 contentDescription = "Imagen del lugar",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -74,21 +71,21 @@ fun ReviewCard(
     }
 }
 
-
 @Composable
 fun ReviewCardHeader(
-    userImage: Int,
+    userImageUrl: String?,
     userName: String,
     placeName: String
 ) {
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                painter = painterResource(id = userImage),
+            RemoteImage(
+                url = userImageUrl,
                 contentDescription = "User image",
                 modifier = Modifier
                     .size(40.dp)
-                    .clip(CircleShape)
+                    .clip(CircleShape),
+                contentScale = ContentScale.Crop
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
@@ -148,39 +145,11 @@ fun ReviewCardFooter(
 
 @Preview(showBackground = true)
 @Composable
-fun ReviewCardHeaderPreview() {
-    ReviewCardHeader(
-        userImage = R.drawable.usr1,
-        userName = "Carlos Perez",
-        placeName = "Café del Parque"
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun ReviewCardFooterPreview() {
-    ReviewCardFooter(
-        likes = 120,
-        comments = 45,
-        onLikeClick = {},
-        onCommentClick = {},
-        onShareClick = {}
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun ReviewCardBodyPreview() {
-    ReviewCardBody(reviewText = "Un lugar muy acogedor con excelente café y atención al cliente.")
-}
-
-@Preview(showBackground = true)
-@Composable
 fun PreviewReviewCard() {
     val review = ReviewInfo(
-        userImage = R.drawable.usr1,
-        placeImage = R.drawable.gastrobarimg1,
         id = 1,
+        userImageUrl = "https://picsum.photos/seed/u1/200/200",
+        placeImageUrl = "https://picsum.photos/seed/gastro1/1000/700",
         name = "Carlos Perez",
         placeName = "Café del Parque",
         reviewText = "Un lugar muy acogedor con excelente café y atención al cliente.",

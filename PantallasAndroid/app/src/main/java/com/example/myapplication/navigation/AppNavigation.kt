@@ -128,11 +128,12 @@ fun AppNavigation(
             val homeViewModel: HomeViewModel = hiltViewModel()
             HomeScreen(
                 modifier = modifier,
-                onReviewClick = { reviewId ->
-                    val review = LocalReviewsProvider.Reviews.find { it.id == reviewId }
-                    val idGastroBar = review?.gastroBarId ?: 0
-                    Log.d("HomeScreen", "Review ID: $reviewId")
+                onReviewClick = { reviewId: Int ->
+                    // Busca la review seleccionada
+                    val review = LocalReviewsProvider.reviews.find { it.id == reviewId }
+                    // Si la encontró, navega al detalle del gastrobar de esa review
                     review?.let {
+                        val idGastroBar = it.gastroBarId
                         navController.navigate("detail/$idGastroBar")
                     }
                 },

@@ -3,8 +3,8 @@ package com.example.myapplication.data
 import androidx.annotation.DrawableRes
 
 data class ReviewInfo(
-    @DrawableRes val userImage: Int,
-    @DrawableRes val placeImage: Int,
+    val userImageUrl: String? = null,
+    val placeImageUrl: String? = null,
     val id: Int,
     val name: String,
     val placeName: String,

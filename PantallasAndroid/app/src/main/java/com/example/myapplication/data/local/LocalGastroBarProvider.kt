@@ -9,7 +9,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 1,
             name = "Santa Juana Gastrobar",
-            imagePlace = R.drawable.gastrobarimg1,
+            imageUrl = "https://picsum.photos/seed/gastro1/1000/700",
             rating = 4.5f,
             reviewCount = 30,
             address = "Calle 71 #11-51",
@@ -19,8 +19,8 @@ object LocalGastroBarProvider {
         ),
         GastroBar(
             id = 2,
-            name = "Mono bandido",
-            imagePlace = R.drawable.gastrobarimg2,
+            name = "Mono Bandido",
+            imageUrl = "https://picsum.photos/seed/gastro2/1000/700",
             rating = 4.2f,
             reviewCount = 18,
             address = "Carrera 12 #85-20",
@@ -31,7 +31,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 3,
             name = "Matilde",
-            imagePlace = R.drawable.gastrobarimg3,
+            imageUrl = "https://picsum.photos/seed/gastro3/1000/700",
             rating = 4.7f,
             reviewCount = 42,
             address = "Av. Chile #9-60",
@@ -42,7 +42,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 4,
             name = "Cabrera",
-            imagePlace = R.drawable.gastrobarimg4,
+            imageUrl = "https://picsum.photos/seed/gastro4/1000/700",
             rating = 4.3f,
             reviewCount = 25,
             address = "Calle 59 #8-32",
@@ -53,7 +53,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 5,
             name = "Astorias",
-            imagePlace = R.drawable.gastrobarimg5,
+            imageUrl = "https://picsum.photos/seed/gastro5/1000/700",
             rating = 4.6f,
             reviewCount = 35,
             address = "Carrera 7 #70-25",
@@ -64,7 +64,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 6,
             name = "Egua",
-            imagePlace = R.drawable.gastrobarimg6,
+            imageUrl = "https://picsum.photos/seed/gastro6/1000/700",
             rating = 4.8f,
             reviewCount = 40,
             address = "Carrera 14 #93-12",
@@ -75,7 +75,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 7,
             name = "Cantina",
-            imagePlace = R.drawable.gastrobarimg7,
+            imageUrl = "https://picsum.photos/seed/gastro7/1000/700",
             rating = 4.4f,
             reviewCount = 27,
             address = "Calle 80 #15-45",
@@ -86,7 +86,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 8,
             name = "Radio Estrella",
-            imagePlace = R.drawable.gastrobarimg8,
+            imageUrl = "https://picsum.photos/seed/gastro8/1000/700",
             rating = 4.6f,
             reviewCount = 33,
             address = "Carrera 10 #65-22",
@@ -96,8 +96,8 @@ object LocalGastroBarProvider {
         ),
         GastroBar(
             id = 9,
-            name = "Oceano",
-            imagePlace = R.drawable.gastrobarimg9,
+            name = "Océano",
+            imageUrl = "https://picsum.photos/seed/gastro9/1000/700",
             rating = 4.5f,
             reviewCount = 29,
             address = "Calle 64 #9-14",
@@ -108,7 +108,7 @@ object LocalGastroBarProvider {
         GastroBar(
             id = 10,
             name = "Santorini",
-            imagePlace = R.drawable.gastrobarimg10,
+            imageUrl = "https://picsum.photos/seed/gastro10/1000/700",
             rating = 4.7f,
             reviewCount = 38,
             address = "Carrera 11 #84-09",

@@ -4,11 +4,20 @@ import com.example.myapplication.R
 import com.example.myapplication.data.ReviewInfo
 
 object LocalReviewsProvider {
-    val Reviews = listOf(
+
+    // Avatares de ejemplo con Picsum (semillas distintas para no repetir imagen)
+    private val u1 = "https://picsum.photos/seed/u1/200/200"
+    private val u2 = "https://picsum.photos/seed/u2/200/200"
+    private val u3 = "https://picsum.photos/seed/u3/200/200"
+    private val u4 = "https://picsum.photos/seed/u4/200/200"
+    private val u5 = "https://picsum.photos/seed/u5/200/200"
+    private val u6 = "https://picsum.photos/seed/u6/200/200"
+
+    val reviews = listOf(
         ReviewInfo(
             id = 1,
-            userImage = R.drawable.usr1,
-            placeImage = LocalGastroBarProvider.gastroBars.first { it.id == 1 }.imagePlace,
+            userImageUrl = u1,
+            placeImageUrl = LocalGastroBarProvider.gastroBars.first { it.id == 1 }.imageUrl,
             name = "Ana Torres",
             placeName = LocalGastroBarProvider.gastroBars.first { it.id == 1 }.name,
             reviewText = "Excelente ambiente nocturno, cócteles creativos y buena música en vivo.",
@@ -18,8 +27,8 @@ object LocalReviewsProvider {
         ),
         ReviewInfo(
             id = 2,
-            userImage = R.drawable.usr1,
-            placeImage = LocalGastroBarProvider.gastroBars.first { it.id == 2 }.imagePlace,
+            userImageUrl = u2,
+            placeImageUrl = LocalGastroBarProvider.gastroBars.first { it.id == 2 }.imageUrl,
             name = "Carlos Perez",
             placeName = LocalGastroBarProvider.gastroBars.first { it.id == 2 }.name,
             reviewText = "La decoración es increíble y las tapas son de otro nivel. Ideal para salir con amigos.",
@@ -29,8 +38,8 @@ object LocalReviewsProvider {
         ),
         ReviewInfo(
             id = 3,
-            userImage = R.drawable.usr1,
-            placeImage = LocalGastroBarProvider.gastroBars.first { it.id == 3 }.imagePlace,
+            userImageUrl = u3,
+            placeImageUrl = LocalGastroBarProvider.gastroBars.first { it.id == 3 }.imageUrl,
             name = "Laura Gómez",
             placeName = LocalGastroBarProvider.gastroBars.first { it.id == 3 }.name,
             reviewText = "Amplia variedad de cervezas artesanales y un menú que combina sabores únicos.",
@@ -40,8 +49,8 @@ object LocalReviewsProvider {
         ),
         ReviewInfo(
             id = 4,
-            userImage = R.drawable.usr1,
-            placeImage = LocalGastroBarProvider.gastroBars.first { it.id == 4 }.imagePlace,
+            userImageUrl = u4,
+            placeImageUrl = LocalGastroBarProvider.gastroBars.first { it.id == 4 }.imageUrl,
             name = "Luis Hernández",
             placeName = LocalGastroBarProvider.gastroBars.first { it.id == 4 }.name,
             reviewText = "La pista de baile es enorme y el DJ mantiene la energía toda la noche.",
@@ -51,8 +60,8 @@ object LocalReviewsProvider {
         ),
         ReviewInfo(
             id = 5,
-            userImage = R.drawable.usr1,
-            placeImage = LocalGastroBarProvider.gastroBars.first { it.id == 5 }.imagePlace,
+            userImageUrl = u5,
+            placeImageUrl = LocalGastroBarProvider.gastroBars.first { it.id == 5 }.imageUrl,
             name = "Sofía Vargas",
             placeName = LocalGastroBarProvider.gastroBars.first { it.id == 5 }.name,
             reviewText = "Ambiente elegante, cocteles premium y atención de primera.",
@@ -62,8 +71,8 @@ object LocalReviewsProvider {
         ),
         ReviewInfo(
             id = 6,
-            userImage = R.drawable.usr1,
-            placeImage = LocalGastroBarProvider.gastroBars.first { it.id == 6 }.imagePlace,
+            userImageUrl = u6,
+            placeImageUrl = LocalGastroBarProvider.gastroBars.first { it.id == 6 }.imageUrl,
             name = "Javier Moreno",
             placeName = LocalGastroBarProvider.gastroBars.first { it.id == 6 }.name,
             reviewText = "Luces espectaculares, sonido envolvente y un público que nunca para de bailar.",
